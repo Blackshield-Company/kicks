@@ -388,15 +388,15 @@ impl WaveNetModel {
             // Head projection: input → channels
             let mut x = vec![0.0f32; self.channels];
             if let Some(ref hw) = self.head_weight {
-                for (xc, hw_c) in x.iter_mut().zip(hw.iter()) {
-                    *xc = sample * *hw_c * self.head_scale;
+                for (xc, weight) in x.iter_mut().zip(hw.iter()) {
+                    *xc = sample * weight * self.head_scale;
                 }
             } else {
                 x[0] = sample;
             }
             if let Some(ref hb) = self.head_bias {
-                for (xc, hb_c) in x.iter_mut().zip(hb.iter()) {
-                    *xc += *hb_c;
+                for (xc, bias) in x.iter_mut().zip(hb.iter()) {
+                    *xc += bias;
                 }
             }
 
@@ -414,7 +414,11 @@ impl WaveNetModel {
 
             // Output projection
             let mut out = self.output_bias.first().copied().unwrap_or(0.0);
-            for w in self.output_weight.iter().take(self.channels) {
+            for w in self
+                .output_weight
+                .iter()
+                .take(self.channels.min(self.output_weight.len()))
+            {
                 out += skip_total * *w;
             }
 
