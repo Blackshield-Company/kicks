@@ -21,6 +21,8 @@ ignore = [
     "RUSTSEC-2025-0080", "RUSTSEC-2025-0081", "RUSTSEC-2025-0098",
     # Other Tauri transitive dependency advisories we can't directly fix
     "RUSTSEC-2025-0075", "RUSTSEC-2025-0100",
+    # chrono is unmaintained (all versions affected, no safe upgrade); used for preset timestamps
+    "RUSTSEC-2026-0543",
 ]
 
 [licenses]
