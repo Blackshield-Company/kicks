@@ -414,7 +414,11 @@ impl WaveNetModel {
 
             // Output projection
             let mut out = self.output_bias.first().copied().unwrap_or(0.0);
-            for w in self.output_weight.iter().take(self.channels.min(self.output_weight.len())) {
+            for w in self
+                .output_weight
+                .iter()
+                .take(self.channels.min(self.output_weight.len()))
+            {
                 out += skip_total * *w;
             }
 
